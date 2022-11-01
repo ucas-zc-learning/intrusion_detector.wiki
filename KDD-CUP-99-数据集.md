@@ -17,12 +17,23 @@ KDD99数据集中每个连接用41个特征来描述：
 ```  
 记录以csv格式写成，加上最后的标记（label），一共有42项，其中前41项特征分为4大类，下面按顺序解释各个特征的含义：  
 **1.TCP连接基本特征（9种）**  
-特征 | 特征名词 | 数据类型 | 备注
-:-- | :-- | :------- | :-- 
-duration | 连接持续时间 | 连续类型 | 以秒为单位，范围是[0, 58329]。它的定义是从TCP连接以3次握手建立算起，到FIN/ACK连接结束为止的时间；若为UDP协议类型，则将每个UDP数据包作为一条连接。数据集中出现大量的duration = 0的情况，是因为该条连接的持续时间不足1秒。  
+特征 | 特征解释 | 数据类型 | 备注 
+ :-- | :-- | :-- | :-- 
+duration | 连接持续时间 | 连续类型 | 以秒为单位，范围是[0, 58329]。它的定义是从TCP连接以3次握手建立算起，到FIN/ACK连接结束为止的时间；若为UDP协议类型，则将每个UDP数据包作为一条连接。数据集中出现大量的duration = 0的情况，是因为该条连接的持续时间不足1秒。
 protocol_type | 协议类型 | 离散类型 | 共有3种：TCP, UDP, ICMP。
+service | 目标主机的网络服务类型 | 离散类型 | 共有70种。’aol’, ‘auth’, ‘bgp’, ‘courier’, ‘csnet_ns’, ‘ctf’, ‘daytime’, ‘discard’, ‘domain’, ‘domain_u’, ‘echo’, ‘eco_i’, ‘ecr_i’, ‘efs’, ‘exec’, ‘finger’, ‘ftp’, ‘ftp_data’, ‘gopher’, ‘harvest’, ‘hostnames’, ‘http’, ‘http_2784′, ‘http_443′, ‘http_8001′, ‘imap4′, ‘IRC’, ‘iso_tsap’, ‘klogin’, ‘kshell’, ‘ldap’, ‘link’, ‘login’, ‘mtp’, ‘name’, ‘netbios_dgm’, ‘netbios_ns’, ‘netbios_ssn’, ‘netstat’, ‘nnsp’, ‘nntp’, ‘ntp_u’, ‘other’, ‘pm_dump’, ‘pop_2′, ‘pop_3′, ‘printer’, ‘private’, ‘red_i’, ‘remote_job’, ‘rje’, ‘shell’, ‘smtp’, ‘sql_net’, ‘ssh’, ‘sunrpc’, ‘supdup’, ‘systat’, ‘telnet’, ‘tftp_u’, ‘tim_i’, ‘time’, ‘urh_i’, ‘urp_i’, ‘uucp’, ‘uucp_path’, ‘vmnet’, ‘whois’, ‘X11′, ‘Z39_50′。
+flag | 连接正常或错误的状态 | 离散类型 | 共11种。’OTH’, ‘REJ’, ‘RSTO’, ‘RSTOS0′, ‘RSTR’, ‘S0′, ‘S1′, ‘S2′, ‘S3′, ‘SF’, ‘SH’。它表示该连接是否按照协议要求开始或完成。例如SF表示连接正常建立并终止；S0表示只接到了SYN请求数据包，而没有后面的SYN/ACK。其中SF表示正常，其他10种都是error。
+src_bytes | 从源主机到目标主机的数据的字节数 | 连续类型 | 范围是 [0, 1379963888]。
+dst_bytes | 从目标主机到源主机的数据的字节数 | 连续类型 | 范围是 [0. 1309937401]。
+land | 若连接来自/送达同一个主机/端口则为1，否则为0 | 离散类型| 
+wrong_fragment | 错误分段的数量 | 连续类型 | 范围是 [0, 3]。
+urgent | 加急包的个数 | 连续类型 | 范围是[0, 14]。
 
-
+**2.TCP连接的内容特征（13种）**  
+特征 | 特征解释 | 数据类型 | 备注
+:-- | :-- | :-- | :-- 
+hot | 访问系统敏感文件和目录的次数 | 连续类型 | 范围是 [0, 101]。例如访问系统目录，建立或执行程序等。
+num_failed_logins | 登录尝试失败的次数 | 连续类型 | [0, 5]。
 
 
 
